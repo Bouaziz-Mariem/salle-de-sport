@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>List of Bookings</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+
+
+<!-- Navigation -->
+<nav>
+    <a href="/facilities">Facilities</a>
+    <a href="/users">Users</a>
+    <a href="/bookings" class="active">Bookings</a>
+</nav>
+
+
+<!-- Main Content -->
+<h2>Bookings</h2>
+<a href="/bookings/new" class="btn btn-add">Add New Booking</a>
+
+
+<table>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>User</th>
+        <th>Installation</th>
+        <th>Reservation Date</th>
+        <th>Start Time</th>
+        <th>End Time</th>
+        <th>Actions</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="booking : ${bookings}">
+        <td th:text="${booking.id}">1</td>
+        <td th:text="${booking.user}"></td>
+        <td th:text="${booking.installation}"></td>
+        <td th:text="${booking.reservationDate}"></td>
+        <td th:text="${booking.startTime}"></td>
+        <td th:text="${booking.endTime}"></td>
+        <td>
+            <a th:href="@{'/bookings/edit/' + ${booking.id}}" class="btn btn-edit">Edit</a>
+            <a th:href="@{'/bookings/delete/' + ${booking.id}}"
+               class="btn btn-delete"
+               onclick="return confirm('Are you sure to delete this booking?');">Delete</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+
+</body>
+</html>
+
+
